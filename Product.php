@@ -5,20 +5,25 @@ declare(strict_types=1);
 class Product
 {
     public function __construct(
-        public string $sku,
-        public string $name,
-        public int $categoryId,
-        public int $price,
-        public int $qty
+        private string $sku,
+        private string $name,
+        private int $categoryId,
+        private int $price,
+        private int $qty
     ) {
     }
+
+    public function getSku(): string { return $this->sku; }
+    public function getName(): string { return $this->name; }
+    public function getCategoryId(): int { return $this->categoryId; }
+    public function getPrice(): int { return $this->price; }
+    public function getQty(): int { return $this->qty; }
 
     public function lineTotal(): int
     {
         return $this->price * $this->qty;
     }
 
-    // Quy tắc: qty >= 5 => Du; qty >= 2 => Sap het; con lai => Can nhap
     public function stockLevel(): string
     {
         if ($this->qty >= 5) {
@@ -30,7 +35,6 @@ class Product
         return 'Can nhap';
     }
 
-    // Phuc vu debug
     public function toArray(): array
     {
         return [
